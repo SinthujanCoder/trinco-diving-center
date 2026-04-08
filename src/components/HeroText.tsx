@@ -1,8 +1,9 @@
 import { motion } from "motion/react";
 
+const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 const textVariants = {
-  hidden: { opacity: 0, y: 40, transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1] } },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.96, ease: [0.22, 1, 0.36, 1] } },
+  hidden: { opacity: 0, y: 40, transition: { duration: 0.48, ease } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.96, ease } },
 };
 
 const containerVariants = {

@@ -8,9 +8,10 @@ import FleetOverlay from "@/components/FleetOverlay";
 const VIDEO_URL =
   "https://pikaso.cdnpk.net/private/production/3822101633/802e6e4b-2153-4936-95ba-399380192202-0.mp4?token=exp=1775520000~hmac=4f96eccd6cbb48c06e27b5136096f4ab7708b3780ce5e55a845a605c79afc4ff";
 
+const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 const textVariants = {
-  hidden: { opacity: 0, y: 40, transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1] } },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.96, ease: [0.22, 1, 0.36, 1] } },
+  hidden: { opacity: 0, y: 40, transition: { duration: 0.48, ease } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.96, ease } },
 };
 
 const Index = () => {

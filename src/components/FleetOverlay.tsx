@@ -33,7 +33,7 @@ const fleetData = [
   },
 ];
 
-const slideEase = [0.19, 1, 0.22, 1] as const;
+const slideEase = [0.19, 1, 0.22, 1] as [number, number, number, number];
 
 interface FleetOverlayProps {
   isOpen: boolean;
