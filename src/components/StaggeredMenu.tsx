@@ -1,169 +1,327 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import gsap from "gsap";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Instagram, Youtube, MessageCircle } from "lucide-react";
+
+export interface MenuItem {
+  label: string;
+  href?: string;
+  onSelect?: () => void;
+}
+
+interface SocialItem {
+  label: string;
+  href: string;
+  icon: "instagram" | "youtube" | "whatsapp";
+}
 
 interface StaggeredMenuProps {
   isOpen: boolean;
+  items: MenuItem[];
   onToggle: () => void;
-  onFleetOpen: () => void;
+  socials?: SocialItem[];
 }
 
-const MENU_ITEMS = ["Home", "Our Fleet", "Membership", "Regattas & Events", "Academy", "Contact"];
-const SOCIAL_ITEMS = ["Instagram", "Facebook", "Twitter"];
+const defaultSocials: SocialItem[] = [
+  { label: "Instagram", href: "https://www.instagram.com/", icon: "instagram" },
+  { label: "YouTube", href: "https://www.youtube.com/", icon: "youtube" },
+  { label: "WhatsApp", href: "https://wa.me/94762227972", icon: "whatsapp" },
+];
 
-const StaggeredMenu = ({ isOpen, onToggle, onFleetOpen }: StaggeredMenuProps) => {
+const socialIcons = {
+  instagram: Instagram,
+  youtube: Youtube,
+  whatsapp: MessageCircle,
+} as const;
+
+const PANEL_WIDTH = "clamp(260px, 38vw, 420px)";
+
+const StaggeredMenu = ({
+  isOpen,
+  items,
+  onToggle,
+  socials = defaultSocials,
+}: StaggeredMenuProps) => {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const overlayRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const itemsRef = useRef<HTMLDivElement[]>([]);
+  const itemsRef = useRef<HTMLButtonElement[]>([]);
   const preLayersRef = useRef<HTMLDivElement[]>([]);
-  const labelRef = useRef<HTMLSpanElement>(null);
   const iconRef = useRef<HTMLSpanElement>(null);
+  const tlRef = useRef<gsap.core.Timeline | null>(null);
+
   const [mounted, setMounted] = useState(false);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const killTimeline = useCallback(() => {
+    if (tlRef.current) {
+      tlRef.current.kill();
+      tlRef.current = null;
+    }
+  }, []);
 
   const animateOpen = useCallback(() => {
+    killTimeline();
+
     const tl = gsap.timeline();
-    // Pre-layers slide in
+    tlRef.current = tl;
+
+    if (overlayRef.current) {
+      tl.fromTo(
+        overlayRef.current,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.28, ease: "power2.out" },
+        0
+      );
+    }
+
     preLayersRef.current.forEach((el, i) => {
-      if (el) {
-        tl.fromTo(el, { x: "100%" }, { x: "0%", duration: 0.6, ease: "power3.inOut" }, i * 0.08);
-      }
+      if (!el) return;
+
+      tl.fromTo(
+        el,
+        { x: "100%" },
+        { x: "0%", duration: 0.55, ease: "power3.inOut" },
+        i * 0.06
+      );
     });
-    // Main panel
+
     if (panelRef.current) {
-      tl.fromTo(panelRef.current, { x: "100%" }, { x: "0%", duration: 0.7, ease: "power4.out" }, 0.15);
+      tl.fromTo(
+        panelRef.current,
+        { x: "100%" },
+        { x: "0%", duration: 0.68, ease: "power4.out" },
+        0.12
+      );
     }
-    // Menu items stagger
+
     itemsRef.current.forEach((el, i) => {
-      if (el) {
-        tl.fromTo(
-          el,
-          { yPercent: 140, rotate: 10 },
-          { yPercent: 0, rotate: 0, duration: 1, ease: "power4.out" },
-          0.3 + i * 0.06
-        );
-      }
+      if (!el) return;
+
+      tl.fromTo(
+        el,
+        { yPercent: 125, rotate: 8, opacity: 0 },
+        { yPercent: 0, rotate: 0, opacity: 1, duration: 0.82, ease: "power4.out" },
+        0.22 + i * 0.055
+      );
     });
-    // Icon rotate
+
     if (iconRef.current) {
-      tl.to(iconRef.current, { rotate: 225, duration: 0.5, ease: "power2.out" }, 0);
+      tl.to(iconRef.current, { rotate: 225, duration: 0.42, ease: "power2.out" }, 0);
     }
-  }, []);
+  }, [killTimeline]);
 
   const animateClose = useCallback(() => {
+    killTimeline();
+
     const tl = gsap.timeline();
+    tlRef.current = tl;
+
     if (iconRef.current) {
-      tl.to(iconRef.current, { rotate: 0, duration: 0.4, ease: "power2.out" }, 0);
+      tl.to(iconRef.current, { rotate: 0, duration: 0.32, ease: "power2.out" }, 0);
     }
+
     itemsRef.current.forEach((el) => {
-      if (el) tl.to(el, { yPercent: 140, rotate: 10, duration: 0.5, ease: "power3.in" }, 0);
+      if (!el) return;
+
+      tl.to(
+        el,
+        { yPercent: 110, rotate: 8, opacity: 0, duration: 0.34, ease: "power3.in" },
+        0
+      );
     });
+
     if (panelRef.current) {
-      tl.to(panelRef.current, { x: "100%", duration: 0.6, ease: "power3.in" }, 0.1);
+      tl.to(panelRef.current, { x: "100%", duration: 0.46, ease: "power3.in" }, 0.08);
     }
+
     preLayersRef.current.forEach((el) => {
-      if (el) tl.to(el, { x: "100%", duration: 0.5, ease: "power3.in" }, 0.15);
+      if (!el) return;
+
+      tl.to(el, { x: "100%", duration: 0.38, ease: "power3.in" }, 0.12);
     });
-  }, []);
+
+    if (overlayRef.current) {
+      tl.to(
+        overlayRef.current,
+        { opacity: 0, duration: 0.22, ease: "power2.in" },
+        0.22
+      );
+    }
+  }, [killTimeline]);
 
   useEffect(() => {
     if (!mounted) return;
-    if (isOpen) animateOpen();
-    else animateClose();
-  }, [isOpen, mounted, animateOpen, animateClose]);
 
-  const handleItemClick = (item: string) => {
-    if (item === "Our Fleet") {
-      onToggle();
-      setTimeout(onFleetOpen, 300);
+    if (isOpen) {
+      animateOpen();
     } else {
+      animateClose();
+    }
+  }, [animateClose, animateOpen, isOpen, mounted]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onToggle();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onToggle]);
+
+  const closeMenu = useCallback(() => {
+    if (isOpen) {
       onToggle();
     }
+  }, [isOpen, onToggle]);
+
+  const handleItemClick = (item: MenuItem) => {
+    closeMenu();
+
+    window.setTimeout(() => {
+      item.onSelect?.();
+
+      if (!item.href) return;
+
+      if (item.href.startsWith("/")) {
+        navigate(item.href);
+        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+        return;
+      }
+
+      if (item.href.startsWith("#")) {
+        if (location.pathname !== "/") {
+          navigate(`/${item.href}`);
+          return;
+        }
+
+        const target = document.querySelector(item.href);
+        target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 240);
   };
 
   return (
     <div className="fixed inset-0 z-40 pointer-events-none">
-      {/* Toggle button */}
       <button
+        type="button"
         onClick={onToggle}
-        className="absolute top-6 right-6 md:top-8 md:right-8 z-50 pointer-events-auto flex items-center gap-3 px-5 py-3 backdrop-blur-[120px] bg-foreground/5 rounded-sm cursor-pointer transition-transform duration-700"
+        aria-label={isOpen ? "Close menu" : "Open menu"}
+        className="fixed right-6 top-6 z-[60] flex cursor-pointer items-center gap-3 rounded-sm bg-foreground/5 px-5 py-3 text-foreground backdrop-blur-[120px] transition-transform duration-700 pointer-events-auto md:right-8 md:top-8"
         style={{
-          transform: isOpen ? `translateX(calc(-1 * clamp(260px, 38vw, 420px) + 80px))` : "translateX(0)",
+          transform: isOpen
+            ? "translateX(calc(-1 * clamp(260px, 38vw, 420px) + 84px))"
+            : "translateX(0)",
           transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
         }}
       >
-        <span ref={labelRef} className="text-xs tracking-widest uppercase text-foreground font-serif">
+        <span className="font-serif text-xs uppercase tracking-widest">
           {isOpen ? "Close" : "Menu"}
         </span>
-        <span ref={iconRef} className="text-foreground text-lg leading-none inline-block">+</span>
+        <span ref={iconRef} className="inline-block text-lg leading-none">
+          +
+        </span>
       </button>
 
-      {/* Pre-layers */}
+      <div
+        ref={overlayRef}
+        className={`fixed inset-0 bg-slate-950/18 transition-opacity ${
+          isOpen ? "pointer-events-auto" : "pointer-events-none"
+        }`}
+        style={{ opacity: 0 }}
+        onClick={closeMenu}
+      />
+
       {[0, 1].map((i) => (
         <div
           key={i}
-          ref={(el) => { if (el) preLayersRef.current[i] = el; }}
-          className="fixed top-0 right-0 h-full pointer-events-none"
+          ref={(el) => {
+            if (el) preLayersRef.current[i] = el;
+          }}
+          className="fixed right-0 top-0 h-screen pointer-events-none"
           style={{
-            width: "clamp(260px, 38vw, 420px)",
-            backgroundColor: i === 0 ? "hsl(var(--accent))" : "hsl(var(--muted))",
+            width: PANEL_WIDTH,
             transform: "translateX(100%)",
+            backgroundColor: i === 0 ? "hsl(var(--accent))" : "hsl(var(--muted))",
           }}
         />
       ))}
 
-      {/* Main panel */}
       <div
         ref={panelRef}
-        className="fixed top-0 right-0 h-full pointer-events-auto overflow-y-auto"
+        className="fixed right-0 top-0 h-screen pointer-events-auto overflow-hidden bg-white"
         style={{
-          width: "clamp(260px, 38vw, 420px)",
+          width: PANEL_WIDTH,
           transform: "translateX(100%)",
-          backgroundColor: "white",
         }}
+        onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex flex-col justify-between h-full px-8 md:px-12 py-20">
-          {/* Menu items */}
-          <nav className="flex flex-col gap-2 mt-12" style={{ counterReset: "menu" }}>
-            {MENU_ITEMS.map((item, i) => (
-              <div key={item} className="overflow-hidden">
-                <div
-                  ref={(el) => { if (el) itemsRef.current[i] = el; }}
-                  style={{ counterIncrement: "menu" }}
-                  className="group cursor-pointer"
+        <div className="flex h-full flex-col justify-between px-8 py-20 md:px-12">
+          <nav className="mt-12 flex flex-col gap-2" style={{ counterReset: "menu" }}>
+            {items.map((item, index) => (
+              <div key={item.label} className="overflow-hidden">
+                <button
+                  type="button"
+                  ref={(el) => {
+                    if (el) itemsRef.current[index] = el;
+                  }}
+                  style={{ counterIncrement: "menu", opacity: 0 }}
+                  className="group bg-transparent p-0 text-left cursor-pointer"
                   onClick={() => handleItemClick(item)}
                 >
-                  <span
-                    className="text-[10px] tracking-widest uppercase block mb-1"
-                    style={{ color: "#93c5fd" }}
-                  >
-                    {String(i + 1).padStart(2, "0")}
+                  <span className="mb-1 block text-[10px] uppercase tracking-widest text-[#93c5fd]">
+                    {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-[2rem] md:text-[3.5rem] uppercase leading-none block"
-                    style={{ color: "black" }}
-                  >
-                    {item}
+                  <span className="block text-[2rem] uppercase leading-none text-black md:text-[3.5rem]">
+                    {item.label}
                   </span>
-                </div>
+                </button>
               </div>
             ))}
           </nav>
 
-          {/* Socials */}
-          <div className="mt-auto pt-8 pb-4">
-            <p className="text-[10px] tracking-widest uppercase mb-4" style={{ color: "#93c5fd" }}>
+          <div className="mt-auto pb-4 pt-8">
+            <p className="mb-4 text-[10px] uppercase tracking-widest text-[#93c5fd]">
               Socials
             </p>
-            <div className="flex gap-6">
-              {SOCIAL_ITEMS.map((s) => (
-                <a
-                  key={s}
-                  href="#"
-                  className="text-xs tracking-widest uppercase transition-opacity hover:opacity-50"
-                  style={{ color: "black" }}
-                >
-                  {s}
-                </a>
-              ))}
+
+            <div className="flex items-center gap-3">
+              {socials.map((social) => {
+                const Icon = socialIcons[social.icon];
+
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={social.label}
+                    className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-black/10 bg-slate-100 text-black transition-colors hover:bg-accent hover:text-accent-foreground"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>

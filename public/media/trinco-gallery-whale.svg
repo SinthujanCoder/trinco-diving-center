@@ -1,0 +1,18 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="900" fill="#03131E"/>
+  <rect width="1600" height="900" fill="url(#paint0_linear_whale)"/>
+  <ellipse cx="1242" cy="188" rx="223" ry="122" fill="#74D2FF" fill-opacity="0.18"/>
+  <ellipse cx="311" cy="824" rx="508" ry="196" fill="#073C62" fill-opacity="0.8"/>
+  <path d="M0 629C206 575 355 557 540 557C786 557 943 650 1161 650C1324 650 1470 600 1600 541V900H0V629Z" fill="#0A4C78" fill-opacity="0.76"/>
+  <path d="M714 442C797 387 934 373 1031 410C1108 440 1188 497 1265 561" stroke="#ECFCFF" stroke-opacity="0.24" stroke-width="6" stroke-linecap="round"/>
+  <path d="M792 499C874 469 946 460 1008 472C1060 482 1116 512 1175 561" stroke="#E8FCFF" stroke-opacity="0.62" stroke-width="14" stroke-linecap="round"/>
+  <path d="M1172 560C1214 548 1245 540 1265 536C1238 555 1219 577 1208 603" stroke="#E8FCFF" stroke-opacity="0.62" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="116" y="116" fill="#F0FDFF" fill-opacity="0.76" font-family="Georgia, serif" font-size="36" letter-spacing="9">TRINCOMALEE BLUE WATER</text>
+  <defs>
+    <linearGradient id="paint0_linear_whale" x1="800" y1="0" x2="800" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07253B"/>
+      <stop offset="0.5" stop-color="#0A3756"/>
+      <stop offset="1" stop-color="#031018"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -23,9 +23,9 @@ const HeroText = ({ visible }: HeroTextProps) => {
       animate={visible ? "visible" : "hidden"}
       variants={containerVariants}
     >
-      <h1 className="text-[64px] md:text-[140px] font-normal leading-none drop-shadow-2xl tracking-normal uppercase font-serif">
-        {["Master The", null, "Embrace The", null].map((line, i) => {
-          const lines = ["Master The", "Elements.", "Embrace The", "Ocean"];
+      <h1 className="text-[56px] md:text-[132px] font-normal leading-none drop-shadow-2xl tracking-normal uppercase font-serif">
+        {[0, 1, 2, 3].map((_, i) => {
+          const lines = ["Descend Into", "Blue.", "Train With", "Confidence."];
           const isItalic = i === 1 || i === 3;
           return (
             <div key={i} className="overflow-hidden">
@@ -38,9 +38,9 @@ const HeroText = ({ visible }: HeroTextProps) => {
       </h1>
       <motion.p
         variants={textVariants}
-        className="mt-8 ml-0 md:ml-[35%] translate-x-0 md:translate-x-[100px] text-[10px] md:text-xs font-normal w-[260px] text-left md:text-justify leading-relaxed drop-shadow-md tracking-widest uppercase"
+        className="mt-8 ml-0 md:ml-[35%] translate-x-0 md:translate-x-[100px] text-[10px] md:text-xs font-normal w-[280px] md:w-[340px] text-left md:text-justify leading-relaxed drop-shadow-md tracking-widest uppercase"
       >
-        JOIN AN EXCLUSIVE COMMUNITY OF SAILORS. WHETHER YOU CRAVE THE THRILL OF THE OPEN SEA OR THE SERENITY OF A SUNSET CRUISE, YOUR NEXT GREAT ADVENTURE STARTS HERE.
+        REEF-LINE TRINCOMALEE BLENDS GUIDED REEF DIVES, FREEDIVE COACHING, SNORKEL ESCAPES, AND BLUE-WATER BOAT TRIPS FOR GUESTS WHO WANT TO FEEL CALM, CAPABLE, AND CONNECTED UNDERWATER.
       </motion.p>
     </motion.div>
   );

@@ -1,0 +1,23 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="900" fill="#03121F"/>
+  <rect width="1600" height="900" fill="url(#paint0_linear_hero)"/>
+  <ellipse cx="1215" cy="213" rx="243" ry="137" fill="#6FD0FF" fill-opacity="0.18"/>
+  <ellipse cx="1340" cy="670" rx="302" ry="186" fill="#36B6FF" fill-opacity="0.16"/>
+  <ellipse cx="441" cy="812" rx="543" ry="222" fill="#052D4A" fill-opacity="0.82"/>
+  <path d="M0 612C173 570 285 538 420 538C578 538 662 609 809 609C957 609 1048 540 1203 540C1341 540 1465 586 1600 640V900H0V612Z" fill="#073B61" fill-opacity="0.72"/>
+  <path d="M0 678C152 625 287 597 423 597C590 597 671 665 813 665C952 665 1055 602 1202 602C1360 602 1488 664 1600 736V900H0V678Z" fill="#0A4D7A" fill-opacity="0.76"/>
+  <circle cx="1184" cy="173" r="58" fill="white" fill-opacity="0.08"/>
+  <path d="M1176 275C1131 320 1094 392 1089 469C1085 529 1102 573 1137 611" stroke="#BCEBFF" stroke-opacity="0.36" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 18"/>
+  <path d="M513 331C605 285 725 288 817 338C934 402 1016 529 1136 561" stroke="#D7F6FF" stroke-opacity="0.2" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1107 333C1077 353 1052 389 1044 437C1032 506 1054 561 1107 607C1174 664 1245 673 1333 716" stroke="#E8FCFF" stroke-opacity="0.7" stroke-width="14" stroke-linecap="round"/>
+  <path d="M1073 408L1140 429L1132 366" stroke="#E8FCFF" stroke-opacity="0.7" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M136 188C267 165 423 188 571 269" stroke="white" stroke-opacity="0.1" stroke-width="4" stroke-linecap="round"/>
+  <text x="112" y="118" fill="#EAFBFF" fill-opacity="0.72" font-family="Georgia, serif" font-size="38" letter-spacing="10">TRINCOMALEE COAST</text>
+  <defs>
+    <linearGradient id="paint0_linear_hero" x1="800" y1="0" x2="800" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07243A"/>
+      <stop offset="0.45" stop-color="#073756"/>
+      <stop offset="1" stop-color="#021119"/>
+    </linearGradient>
+  </defs>
+</svg>

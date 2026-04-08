@@ -1,0 +1,18 @@
+<svg width="900" height="1200" viewBox="0 0 900 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="1200" fill="#041522"/>
+  <rect width="900" height="1200" fill="url(#paint0_linear_reef)"/>
+  <ellipse cx="687" cy="247" rx="168" ry="113" fill="#7AD5FF" fill-opacity="0.18"/>
+  <ellipse cx="459" cy="1072" rx="474" ry="190" fill="#0A3C5F" fill-opacity="0.8"/>
+  <path d="M0 909C140 862 244 830 371 830C515 830 612 883 740 883C795 883 849 875 900 857V1200H0V909Z" fill="#0B4E79" fill-opacity="0.72"/>
+  <path d="M556 357C519 398 492 454 489 517C485 589 513 651 571 718" stroke="#E8FCFF" stroke-opacity="0.72" stroke-width="12" stroke-linecap="round"/>
+  <path d="M531 425L584 443L577 388" stroke="#E8FCFF" stroke-opacity="0.72" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 257C196 215 315 215 413 257" stroke="white" stroke-opacity="0.14" stroke-width="4" stroke-linecap="round"/>
+  <text x="78" y="112" fill="#EEFCFF" fill-opacity="0.76" font-family="Georgia, serif" font-size="34" letter-spacing="8">PIGEON ISLAND REEF</text>
+  <defs>
+    <linearGradient id="paint0_linear_reef" x1="450" y1="0" x2="450" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#09243A"/>
+      <stop offset="0.52" stop-color="#0A4062"/>
+      <stop offset="1" stop-color="#04111A"/>
+    </linearGradient>
+  </defs>
+</svg>

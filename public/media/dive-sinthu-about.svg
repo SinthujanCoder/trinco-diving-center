@@ -1,0 +1,19 @@
+<svg width="1400" height="1100" viewBox="0 0 1400 1100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1400" height="1100" fill="#03131E"/>
+  <rect width="1400" height="1100" fill="url(#paint0_linear_about)"/>
+  <ellipse cx="1036" cy="214" rx="239" ry="140" fill="#77D6FF" fill-opacity="0.16"/>
+  <ellipse cx="420" cy="1015" rx="602" ry="233" fill="#0B3E63" fill-opacity="0.78"/>
+  <path d="M0 810C185 757 335 730 504 730C703 730 828 793 1012 793C1154 793 1283 756 1400 705V1100H0V810Z" fill="#0B4D77" fill-opacity="0.74"/>
+  <path d="M861 337C812 387 776 453 768 530C757 627 794 714 880 797C947 861 1024 893 1110 931" stroke="#E8FCFF" stroke-opacity="0.68" stroke-width="14" stroke-linecap="round"/>
+  <path d="M826 411L893 430L886 362" stroke="#E8FCFF" stroke-opacity="0.68" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M224 304C341 251 505 254 622 321C718 377 790 465 858 531" stroke="#EAFBFF" stroke-opacity="0.18" stroke-width="5" stroke-linecap="round"/>
+  <text x="116" y="124" fill="#F0FDFF" fill-opacity="0.78" font-family="Georgia, serif" font-size="36" letter-spacing="10">DIVE SINTHU</text>
+  <text x="116" y="178" fill="#D6F7FF" fill-opacity="0.62" font-family="Georgia, serif" font-size="22" letter-spacing="7">TRINCOMALEE COAST</text>
+  <defs>
+    <linearGradient id="paint0_linear_about" x1="700" y1="0" x2="700" y2="1100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#08263A"/>
+      <stop offset="0.5" stop-color="#0A3550"/>
+      <stop offset="1" stop-color="#03111A"/>
+    </linearGradient>
+  </defs>
+</svg>
