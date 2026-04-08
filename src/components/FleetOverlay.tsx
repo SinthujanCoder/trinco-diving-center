@@ -58,7 +58,7 @@ const FleetOverlay = ({ isOpen, onClose }: FleetOverlayProps) => {
                 initial={{ x: "100vw" }}
                 animate={{ x: 0 }}
                 exit={{ x: "100vw" }}
-                transition={{ duration: 1.56, ease: slideEase as unknown as number[], delay: i * 0.1 }}
+                transition={{ duration: 1.56, ease: slideEase, delay: i * 0.1 }}
               >
                 <FleetVideo src={VIDEO_URL} name={yacht.name} specs={yacht.specs} />
               </motion.div>
