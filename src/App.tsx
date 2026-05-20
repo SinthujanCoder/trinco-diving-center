@@ -1,12 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { motion } from "motion/react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import OceanLoadingScreen from "@/components/OceanLoadingScreen";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { HERO_POSTER_URL, HERO_VIDEO_URL, activities } from "@/content/siteContent";
+import {
+  ABOUT_IMAGE_URL,
+  HERO_POSTER_URL,
+  HERO_VIDEO_URL,
+  LOGO_URL,
+  MOBILE_HERO_VIDEO_URL,
+} from "@/content/siteContent";
 import Activities from "@/pages/Activities";
 import About from "@/pages/About";
 import Book from "@/pages/Book";
@@ -89,15 +94,12 @@ const AppContent = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   const preloadTargets = useMemo(() => {
-    const previewActivities = activities.slice(0, 3);
-
     return [
       { type: "image" as const, src: HERO_POSTER_URL },
+      { type: "image" as const, src: LOGO_URL },
+      { type: "image" as const, src: ABOUT_IMAGE_URL },
       { type: "video" as const, src: HERO_VIDEO_URL },
-      ...previewActivities.flatMap((activity) => [
-        { type: "video" as const, src: activity.src },
-        { type: "image" as const, src: activity.poster },
-      ]),
+      { type: "video" as const, src: MOBILE_HERO_VIDEO_URL },
     ];
   }, []);
 
@@ -106,8 +108,8 @@ const AppContent = () => {
     let finished = false;
 
     const startAt = performance.now();
-    const minimumLoaderMs = 1800;
-    const maximumLoaderMs = 6200;
+    const minimumLoaderMs = 900;
+    const maximumLoaderMs = 3200;
 
     const simulatedProgress = window.setInterval(() => {
       setProgress((current) => {
@@ -154,15 +156,7 @@ const AppContent = () => {
     <>
       <OceanLoadingScreen isVisible={isLoading} progress={progress} />
 
-      <motion.div
-        initial={false}
-        animate={{
-          opacity: isLoading ? 0 : 1,
-          filter: isLoading ? "blur(4px)" : "blur(0px)",
-        }}
-        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        className={isLoading ? "pointer-events-none" : ""}
-      >
+      {!isLoading ? (
         <BrowserRouter
           future={{
             v7_startTransition: true,
@@ -171,7 +165,7 @@ const AppContent = () => {
         >
           <AppRoutes />
         </BrowserRouter>
-      </motion.div>
+      ) : null}
     </>
   );
 };

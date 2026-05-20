@@ -1,13 +1,40 @@
 import { AnimatePresence, motion } from "motion/react";
 import HeroText from "@/components/HeroText";
 import SiteLayout from "@/components/SiteLayout";
-import { highlightItems, whyDiveCards } from "@/content/siteContent";
+import { HOME_IMAGE_URLS, highlightItems, whyDiveCards } from "@/content/siteContent";
 
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 const sectionVariants = {
   hidden: { opacity: 0, y: 48 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
 };
+
+const underwaterFrames = [
+  {
+    title: "Reef",
+    src: HOME_IMAGE_URLS[0],
+  },
+  {
+    title: "Coral",
+    src: HOME_IMAGE_URLS[1],
+  },
+  {
+    title: "Blue",
+    src: HOME_IMAGE_URLS[2],
+  },
+  {
+    title: "Dive",
+    src: HOME_IMAGE_URLS[3],
+  },
+  {
+    title: "Life",
+    src: HOME_IMAGE_URLS[4],
+  },
+  {
+    title: "Drift",
+    src: HOME_IMAGE_URLS[5],
+  },
+];
 
 const Index = () => {
   return (
@@ -21,13 +48,11 @@ const Index = () => {
               initial="hidden"
               animate="visible"
               variants={sectionVariants}
-              className="relative ml-auto mr-0 w-full max-w-md rounded-[2rem] border border-white/15 bg-slate-950/30 p-6 backdrop-blur-xl md:mr-20 md:p-8"
+              className="relative ml-auto mr-0 w-full max-w-sm border border-white/15 bg-slate-950/24 p-5 backdrop-blur-md md:mr-20 md:p-6"
             >
-              <p className="text-[10px] tracking-[0.28em] text-accent">Trincomalee Reef Training</p>
+              <p className="text-[10px] tracking-[0.28em] text-accent">Sri Lanka Dive Experiences</p>
               <p className="mt-4 text-[11px] leading-relaxed tracking-[0.16em] text-white/76">
-                From Pigeon Island reef dives to coached freedive sessions and Nilaveli snorkel runs, Reef-Line helps
-                new and returning ocean lovers build skill in Trincomalee with clear systems and a studio-like level
-                of attention.
+                Luxury underwater trips with Rali: safe, calm, and planned around the best coast for the season.
               </p>
               <div className="mt-8 grid gap-4 md:grid-cols-3 md:gap-3">
                 {highlightItems.map((item) => (
@@ -42,7 +67,7 @@ const Index = () => {
 
           <main className="px-4 pb-12 md:px-8">
             <motion.section
-              className="rounded-[2rem] border border-white/10 bg-slate-950/70 px-5 py-12 backdrop-blur-xl md:px-8 md:py-16"
+              className="border border-white/10 bg-slate-950/58 px-5 py-8 backdrop-blur-lg md:px-8 md:py-10"
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
@@ -50,29 +75,52 @@ const Index = () => {
             >
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <p className="text-[10px] tracking-[0.32em] text-accent">Why Dive With Us</p>
-                  <h2 className="mt-3 font-serif text-4xl tracking-[0.08em] text-white md:text-6xl">
-                    Practical Support, Premium Feel
+                  <p className="text-[10px] tracking-[0.32em] text-accent">Underwater Preview</p>
+                  <h2 className="mt-3 font-serif text-3xl tracking-[0.08em] text-white md:text-5xl">
+                    Clear Water. Clean Planning.
                   </h2>
                 </div>
                 <p className="max-w-xl text-[11px] leading-relaxed tracking-[0.16em] text-white/68">
-                  Built for guests who want Trincomalee diving and ocean planning to feel clear, safe, and beautifully
-                  handled from first message to final boat return.
+                  Fast-loading free ocean visuals keep the page alive without covering the background video.
                 </p>
               </div>
 
-              <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+              <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+                {underwaterFrames.map((item, index) => (
+                  <motion.figure
+                    key={item.title}
+                    className="group relative aspect-[4/5] overflow-hidden border border-white/10 bg-slate-900/60"
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ delay: index * 0.04, duration: 0.45, ease }}
+                  >
+                    <img
+                      src={item.src}
+                      alt={`${item.title} underwater diving scene`}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading={index < 3 ? "eager" : "lazy"}
+                      decoding="async"
+                    />
+                    <figcaption className="absolute bottom-3 left-3 text-[10px] tracking-[0.28em] text-white">
+                      {item.title}
+                    </figcaption>
+                  </motion.figure>
+                ))}
+              </div>
+
+              <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                 {whyDiveCards.map((item, index) => (
                   <motion.article
                     key={item.title}
-                    className="rounded-[1.5rem] border border-white/10 bg-slate-900/60 p-5"
+                    className="border border-white/10 bg-slate-900/50 p-5"
                     initial={{ opacity: 0, y: 32 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ delay: index * 0.08, duration: 0.7, ease }}
                   >
                     <p className="text-[10px] tracking-[0.26em] text-accent">{item.eyebrow}</p>
-                    <h3 className="mt-4 font-serif text-3xl tracking-[0.12em] text-white">{item.title}</h3>
+                    <h3 className="mt-4 font-serif text-2xl tracking-[0.12em] text-white">{item.title}</h3>
                     <p className="mt-4 text-[11px] leading-relaxed tracking-[0.16em] text-white/66">
                       {item.description}
                     </p>

@@ -1,3 +1,20 @@
+import aboutPicUrl from "@/assets/images/about_pic.webp";
+import activityOneUrl from "@/assets/images/activities_1.webp";
+import activityTwoUrl from "@/assets/images/activities_2.webp";
+import activityThreeUrl from "@/assets/images/activities_3.webp";
+import activityFourUrl from "@/assets/images/activities_4.webp";
+import bookingImageUrl from "@/assets/images/booking.jpg";
+import contactImageUrl from "@/assets/images/contect.jpg";
+import homeOneUrl from "@/assets/images/home_1.jpg";
+import homeTwoUrl from "@/assets/images/home_2.jpg";
+import homeThreeUrl from "@/assets/images/home_3.jpg";
+import homeFourUrl from "@/assets/images/home_4.jpg";
+import homeFiveUrl from "@/assets/images/home_5.jpg";
+import homeSixUrl from "@/assets/images/home_6.jpg";
+import logoUrl from "@/assets/images/logo.webp";
+import heroVideoUrl from "@/assets/video/backgrund_video.mp4";
+import mobileHeroVideoUrl from "@/assets/video/mobile_backgrund_video.mp4";
+
 export interface GalleryItem {
   title: string;
   type: "image" | "video";
@@ -28,117 +45,139 @@ export interface ActivityItem {
   specs: { label: string; value: string }[];
 }
 
-export const SITE_BRAND_NAME = "Dive Sinthu";
-export const WHATSAPP_NUMBER = "94770012345";
-export const HERO_VIDEO_URL = "https://www.pexels.com/download/video/7997352/";
+export const SITE_BRAND_NAME = "AQUALUNE BY RALI";
+export const BRAND_OWNER = "RALI";
+export const WHATSAPP_NUMBER = "94775263675";
+export const INSTAGRAM_URL =
+  "https://www.instagram.com/aqualuneby_rali?igsh=Z2ZnZG8yeWRzdnpy&utm_source=qr";
+export const HERO_VIDEO_URL = heroVideoUrl;
+export const MOBILE_HERO_VIDEO_URL = mobileHeroVideoUrl;
 export const HERO_POSTER_URL = "/media/trinco-hero.svg";
-export const ABOUT_IMAGE_URL = "/media/dive-sinthu-about.svg";
+export const ABOUT_IMAGE_URL = aboutPicUrl;
+export const LOGO_URL = logoUrl;
+export const BOOKING_IMAGE_URL = bookingImageUrl;
+export const CONTACT_IMAGE_URL = contactImageUrl;
+
+export const HOME_IMAGE_URLS = [
+  homeOneUrl,
+  homeTwoUrl,
+  homeThreeUrl,
+  homeFourUrl,
+  homeFiveUrl,
+  homeSixUrl,
+] as const;
+
+export const ACTIVITY_IMAGE_URLS = [
+  activityOneUrl,
+  activityTwoUrl,
+  activityThreeUrl,
+  activityFourUrl,
+] as const;
+
+export const DIVE_IMAGE_URLS = {
+  reef: activityOneUrl,
+  blue: activityTwoUrl,
+  coral: homeOneUrl,
+  diver: activityThreeUrl,
+  fish: activityFourUrl,
+  deep: homeTwoUrl,
+} as const;
 
 export const highlightItems = [
-  { label: "Pigeon Island Runs", value: "Twice Daily" },
-  { label: "Instructor Ratio", value: "1:4 Maximum" },
-  { label: "Whale Coast Season", value: "March To August" },
+  { label: "Instructor", value: "PADI Pro" },
+  { label: "Specialties", value: "12+" },
+  { label: "Coasts", value: "East West South" },
 ] as const;
 
 export const whyDiveCards: WhyDiveCard[] = [
   {
-    eyebrow: "Certified Guidance",
-    title: "Calm Briefings, Real Standards",
-    description:
-      "Guided by trained staff who prioritize clear site briefs, practical safety, and measured pacing for divers and snorkelers.",
+    eyebrow: "Trusted",
+    title: "Safe Dive Planning",
+    description: "Clear briefings, careful ratios, and calm in-water guidance.",
   },
   {
-    eyebrow: "Quality Equipment",
-    title: "Clean, Fitted, Ready To Go",
-    description:
-      "Well-serviced kits, proper sizing, and tidy prep flow so the day feels smooth before you ever leave the shore.",
+    eyebrow: "Luxury",
+    title: "Clean Premium Flow",
+    description: "Fitted gear, tidy logistics, and comfort-first boat days.",
   },
   {
-    eyebrow: "Trincomalee Reef Access",
-    title: "Pigeon Island To Nilaveli",
-    description:
-      "Fast access to coral gardens, sheltered snorkeling zones, and seasonal blue-water windows along the Trincomalee coast.",
+    eyebrow: "Sri Lanka",
+    title: "Three Coast Access",
+    description: "East, West, and South coast dives planned around conditions.",
   },
   {
-    eyebrow: "Small Group Planning",
-    title: "Boat Days That Stay Personal",
-    description:
-      "Small departures keep entries controlled, wildlife viewing calmer, and every guest better supported in the water.",
+    eyebrow: "PADI Pro",
+    title: "12+ Specialties",
+    description: "Training and guided dives shaped by real specialty depth.",
   },
 ] as const;
 
 export const activities: ActivityItem[] = [
   {
-    name: "Scuba Diving",
-    description:
-      "Guided reef dives around Pigeon Island and nearby Trincomalee sites for certified divers who want calm briefings and strong in-water support.",
-    src: "https://www.pexels.com/download/video/7997352/",
-    poster: "/media/trinco-gallery-reef.svg",
+    name: "Marine Scuba Diving",
+    description: "Guided reef dives with clear briefings, clean gear checks, and close underwater support.",
+    src: "https://assets.mixkit.co/videos/preview/mixkit-scuba-diver-underwater-seen-from-below-4436-large.mp4",
+    poster: DIVE_IMAGE_URLS.reef,
     specs: [
-      { label: "Duration", value: "2 Tank Morning" },
+      { label: "Duration", value: "1 Or 2 Dives" },
       { label: "Level", value: "Open Water +" },
       { label: "Group", value: "Max 6 Divers" },
-      { label: "Best For", value: "Coral Gardens" },
+      { label: "Best For", value: "Reef Life" },
     ],
   },
   {
-    name: "Snorkeling",
-    description:
-      "Easy reef access for families and first-time ocean guests with floating support, briefing help, and the clearest Trincomalee routes for the day.",
-    src: "https://www.pexels.com/download/video/5968010/",
-    poster: "/media/trinco-gallery-reef.svg",
+    name: "Cave Diving",
+    description: "Advanced underwater route planning for qualified divers only.",
+    src: "https://assets.mixkit.co/videos/preview/mixkit-underwater-diver-free-falling-in-the-sea-42995-large.mp4",
+    poster: DIVE_IMAGE_URLS.blue,
     specs: [
-      { label: "Duration", value: "Half Day" },
-      { label: "Level", value: "Beginner Friendly" },
-      { label: "Group", value: "Up To 8 Guests" },
-      { label: "Best For", value: "Shallow Reefs" },
-    ],
-  },
-  {
-    name: "Whale Watching",
-    description:
-      "Seasonal blue-water departures from Trincomalee designed for guests who want a clean premium boat experience with calm wildlife pacing.",
-    src: "https://www.pexels.com/download/video/5968010/",
-    poster: "/media/trinco-gallery-whale.svg",
-    specs: [
-      { label: "Season", value: "Mar To Aug" },
-      { label: "Duration", value: "Morning Run" },
-      { label: "Group", value: "Small Boat" },
-      { label: "Best For", value: "Blue-Water Views" },
-    ],
-  },
-  {
-    name: "Sunset Diving",
-    description:
-      "Late-afternoon departures when conditions align, built around quiet entries, golden light, and a slower premium pace on the boat back.",
-    src: "https://www.pexels.com/download/video/35136326/",
-    poster: "/media/trinco-about.svg",
-    specs: [
-      { label: "Duration", value: "1 Dive Evening" },
+      { label: "Duration", value: "Site Based" },
       { label: "Level", value: "Advanced +" },
       { label: "Group", value: "Max 4 Divers" },
-      { label: "Best For", value: "Low-Light Reef" },
+      { label: "Best For", value: "Caverns" },
     ],
   },
   {
-    name: "Boat Dives",
-    description:
-      "Flexible boat departures for divers who want direct access to the dayâ€™s best Trincomalee reef conditions without rushed shore logistics.",
-    src: "https://www.pexels.com/download/video/7997352/",
-    poster: "/media/trinco-hero.svg",
+    name: "Wreck Diving",
+    description: "Boat-based wreck profiles with depth, gas, and current checks before entry.",
+    src: "https://assets.mixkit.co/videos/preview/mixkit-close-shot-of-a-group-of-fish-in-the-ocean-42980-large.mp4",
+    poster: DIVE_IMAGE_URLS.diver,
     specs: [
-      { label: "Duration", value: "Morning Or PM" },
+      { label: "Duration", value: "Boat Dive" },
+      { label: "Level", value: "Advanced" },
+      { label: "Group", value: "Max 5 Divers" },
+      { label: "Best For", value: "Wreck Sites" },
+    ],
+  },
+  {
+    name: "Deep Reef Diving",
+    description: "Clean descent plans for deeper reef walls, blue water, and better visibility windows.",
+    src: "https://assets.mixkit.co/videos/preview/mixkit-scuba-diver-underwater-seen-from-below-4436-large.mp4",
+    poster: DIVE_IMAGE_URLS.deep,
+    specs: [
+      { label: "Duration", value: "1 Dive" },
+      { label: "Level", value: "Advanced +" },
+      { label: "Group", value: "Max 4 Divers" },
+      { label: "Best For", value: "Depth" },
+    ],
+  },
+  {
+    name: "Night Reef Diving",
+    description: "Low-light reef diving with tight planning, controlled entries, and careful buddy checks.",
+    src: "https://assets.mixkit.co/videos/preview/mixkit-close-shot-of-a-group-of-fish-in-the-ocean-42980-large.mp4",
+    poster: DIVE_IMAGE_URLS.fish,
+    specs: [
+      { label: "Duration", value: "Evening Dive" },
       { label: "Level", value: "Certified Divers" },
       { label: "Group", value: "Small Boat Plan" },
-      { label: "Best For", value: "Site Flexibility" },
+      { label: "Best For", value: "Low Light" },
     ],
   },
   {
-    name: "Discover Scuba",
-    description:
-      "A practical first diving experience with patient instruction, shallow water coaching, and close supervision from the first briefing onward.",
-    src: "https://www.pexels.com/download/video/35136326/",
-    poster: "/media/trinco-about.svg",
+    name: "Intro Scuba Dive",
+    description: "A first underwater dive with patient instruction, shallow-water coaching, and close supervision.",
+    src: "https://assets.mixkit.co/videos/preview/mixkit-scuba-diver-underwater-seen-from-below-4436-large.mp4",
+    poster: DIVE_IMAGE_URLS.coral,
     specs: [
       { label: "Duration", value: "Intro Session" },
       { label: "Level", value: "First-Timers" },
@@ -152,51 +191,48 @@ export const galleryItems: GalleryItem[] = [
   {
     title: "Pigeon Island Entry",
     type: "image",
-    src:
-      "https://images.unsplash.com/photo-1704771042891-69bb7a9a2744?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&q=80&w=1600",
-    fallbackSrc: "/media/trinco-gallery-reef.svg",
+    src: activityOneUrl,
+    fallbackSrc: homeOneUrl,
     alt: "Scuba diver exploring a reef with rays of sunlight",
     eyebrow: "Reef Dive",
   },
   {
     title: "Bluewater Briefing",
-    type: "video",
-    src: "https://www.pexels.com/download/video/7997352/",
-    fallbackSrc: "/media/trinco-hero.svg",
-    poster: "/media/trinco-hero.svg",
+    type: "image",
+    src: activityTwoUrl,
+    fallbackSrc: homeTwoUrl,
     alt: "Divers preparing for a calm blue-water descent",
-    eyebrow: "Video",
+    eyebrow: "Still",
   },
   {
     title: "Nilaveli Snorkel Run",
     type: "image",
-    src: "https://www.pexels.com/download/photo/12858461/",
-    fallbackSrc: "/media/trinco-gallery-reef.svg",
+    src: homeThreeUrl,
+    fallbackSrc: homeFourUrl,
     alt: "Snorkelers in turquoise ocean water",
     eyebrow: "Snorkel",
   },
   {
     title: "Freedive Line Session",
-    type: "video",
-    src: "https://www.pexels.com/download/video/35136326/",
-    fallbackSrc: "/media/trinco-about.svg",
-    poster: "/media/trinco-about.svg",
+    type: "image",
+    src: activityThreeUrl,
+    fallbackSrc: homeFiveUrl,
     alt: "Freediver training in open water",
-    eyebrow: "Video",
+    eyebrow: "Still",
   },
   {
     title: "Coral Garden Drift",
     type: "image",
-    src: "https://www.pexels.com/download/photo/10519044/",
-    fallbackSrc: "/media/trinco-gallery-reef.svg",
+    src: activityFourUrl,
+    fallbackSrc: homeSixUrl,
     alt: "Diver exploring coral reef",
     eyebrow: "Coral Life",
   },
   {
     title: "Whale Coast Outlook",
     type: "image",
-    src: "/media/trinco-gallery-whale.svg",
-    fallbackSrc: "/media/trinco-gallery-whale.svg",
+    src: homeOneUrl,
+    fallbackSrc: homeTwoUrl,
     alt: "Illustrated Trincomalee blue-water whale watching outlook",
     eyebrow: "Seasonal Water",
   },
@@ -204,39 +240,39 @@ export const galleryItems: GalleryItem[] = [
 
 export const bookingOptions: BookingOption[] = [
   {
-    name: "Discover Scuba",
-    description: "Shallow reef coaching from shore or boat with full equipment for first-timers.",
-    price: "$115",
+    name: "Marine Scuba Dive",
+    description: "Guided reef dive with briefing, gear check, and site plan.",
+    price: "Quick Quote",
   },
   {
-    name: "Pigeon Island Two-Tank",
-    description: "Two guided morning dives with tanks, weights, fruit, and boat transfer.",
-    price: "$160",
+    name: "Cave Dive",
+    description: "Advanced underwater route with conservative depth planning.",
+    price: "On Request",
   },
   {
-    name: "Freedive Coaching",
-    description: "Private breathwork and line-training block for technique, safety, and confidence.",
-    price: "$90",
+    name: "Wreck Dive",
+    description: "Boat-based wreck profile for certified divers.",
+    price: "On Request",
   },
 ] as const;
 
 export const aboutValues = [
   {
-    title: "Training Style",
-    body: "Clear briefs, honest feedback, safety-first progression, and calm coaching at every level.",
+    title: "PADI Pro Instructor",
+    body: "Professional guidance with safe, steady, confidence-building dives.",
   },
   {
-    title: "Environmental Focus",
-    body: "No-touch diving, reef-safe practices, and support for reef health around Pigeon Island and Nilaveli.",
+    title: "12+ Specialties",
+    body: "Broad specialty experience for reef, deep, wreck, and advanced plans.",
   },
   {
-    title: "Guest Experience",
-    body: "Small departures, fitted rental kits, and a team that keeps logistics simple and transparent.",
+    title: "Luxury Dive Experiences",
+    body: "Trusted, safe, and calm trips across Sri Lanka's best coasts.",
   },
 ] as const;
 
 export const contactDetails = [
-  { label: "Email", value: "hello@reefline.example", href: "mailto:hello@reefline.example" },
-  { label: "Call / WhatsApp", value: "+94 77 001 2345", href: "tel:+94770012345" },
-  { label: "Departure Window", value: "Daily at 7:30 AM and 2:00 PM" },
+  { label: "Instagram", value: "@aqualuneby_rali", href: INSTAGRAM_URL },
+  { label: "Call / WhatsApp", value: "+94 77 526 3675", href: "tel:+94775263675" },
+  { label: "Dive Areas", value: "East, West, and South Coasts, Sri Lanka" },
 ] as const;

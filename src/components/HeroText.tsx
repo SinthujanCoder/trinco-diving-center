@@ -16,16 +16,17 @@ interface HeroTextProps {
 }
 
 const HeroText = ({ visible }: HeroTextProps) => {
+  const lines = ["AQUALUNE", "BY RALI", "Dive Safe", "Dive Deep"];
+
   return (
     <motion.div
-      className="absolute top-[96px] left-[20px] md:left-[96px] flex flex-col items-start pointer-events-none"
+      className="pointer-events-none absolute left-[18px] top-[112px] flex flex-col items-start md:left-[96px] md:top-[96px]"
       initial="hidden"
       animate={visible ? "visible" : "hidden"}
       variants={containerVariants}
     >
-      <h1 className="text-[56px] md:text-[132px] font-normal leading-none drop-shadow-2xl tracking-normal uppercase font-serif">
+      <h1 className="font-serif text-[48px] font-normal uppercase leading-none tracking-normal text-white drop-shadow-2xl sm:text-[56px] md:text-[132px]">
         {[0, 1, 2, 3].map((_, i) => {
-          const lines = ["Descend Into", "Blue.", "Train With", "Confidence."];
           const isItalic = i === 1 || i === 3;
           return (
             <div key={i} className="overflow-hidden">
@@ -38,9 +39,9 @@ const HeroText = ({ visible }: HeroTextProps) => {
       </h1>
       <motion.p
         variants={textVariants}
-        className="mt-8 ml-0 md:ml-[35%] translate-x-0 md:translate-x-[100px] text-[10px] md:text-xs font-normal w-[280px] md:w-[340px] text-left md:text-justify leading-relaxed drop-shadow-md tracking-widest uppercase"
+        className="ml-0 mt-6 w-[260px] translate-x-0 bg-white/86 px-4 py-3 text-left text-[9px] font-normal uppercase leading-relaxed tracking-widest text-sky-950 shadow-[0_14px_36px_rgba(3,20,36,0.16)] backdrop-blur-md md:ml-[35%] md:mt-8 md:w-[340px] md:translate-x-[100px] md:bg-transparent md:p-0 md:text-justify md:text-xs md:text-white md:drop-shadow-md md:backdrop-blur-0"
       >
-        REEF-LINE TRINCOMALEE BLENDS GUIDED REEF DIVES, FREEDIVE COACHING, SNORKEL ESCAPES, AND BLUE-WATER BOAT TRIPS FOR GUESTS WHO WANT TO FEEL CALM, CAPABLE, AND CONNECTED UNDERWATER.
+        PADI PRO INSTRUCTOR. TRUSTED, SAFE, LUXURY DIVE EXPERIENCES ACROSS SRI LANKA.
       </motion.p>
     </motion.div>
   );

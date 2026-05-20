@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import gsap from "gsap";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Instagram, Youtube, MessageCircle } from "lucide-react";
+import { Instagram, MessageCircle } from "lucide-react";
+import { INSTAGRAM_URL, WHATSAPP_NUMBER } from "@/content/siteContent";
 
 export interface MenuItem {
   label: string;
@@ -23,14 +24,12 @@ interface StaggeredMenuProps {
 }
 
 const defaultSocials: SocialItem[] = [
-  { label: "Instagram", href: "https://www.instagram.com/", icon: "instagram" },
-  { label: "YouTube", href: "https://www.youtube.com/", icon: "youtube" },
-  { label: "WhatsApp", href: "https://wa.me/94762227972", icon: "whatsapp" },
+  { label: "Instagram", href: INSTAGRAM_URL, icon: "instagram" },
+  { label: "WhatsApp", href: `https://wa.me/${WHATSAPP_NUMBER}`, icon: "whatsapp" },
 ];
 
 const socialIcons = {
   instagram: Instagram,
-  youtube: Youtube,
   whatsapp: MessageCircle,
 } as const;
 
@@ -222,12 +221,12 @@ const StaggeredMenu = ({
   };
 
   return (
-    <div className="fixed inset-0 z-40 pointer-events-none">
+    <div className="fixed inset-0 z-[90] pointer-events-none">
       <button
         type="button"
         onClick={onToggle}
         aria-label={isOpen ? "Close menu" : "Open menu"}
-        className="fixed right-6 top-6 z-[60] flex cursor-pointer items-center gap-3 rounded-sm bg-foreground/5 px-5 py-3 text-foreground backdrop-blur-[120px] transition-transform duration-700 pointer-events-auto md:right-8 md:top-8"
+        className="fixed right-4 top-4 z-[112] flex cursor-pointer items-center gap-3 rounded-full border border-sky-200/45 bg-white/92 px-4 py-3 text-sky-950 shadow-[0_14px_40px_rgba(1,20,36,0.16)] backdrop-blur-xl transition-[background,box-shadow,transform] duration-500 pointer-events-auto will-change-transform hover:bg-sky-50 md:right-8 md:top-8 md:px-5"
         style={{
           transform: isOpen
             ? "translateX(calc(-1 * clamp(260px, 38vw, 420px) + 84px))"

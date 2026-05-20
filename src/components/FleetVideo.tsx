@@ -28,12 +28,7 @@ const FleetVideo = ({ src, name, description, specs, poster }: FleetVideoProps) 
   const [videoFailed, setVideoFailed] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const mediaPoster = useMemo(
-    () =>
-      poster ??
-      "https://images.unsplash.com/photo-1682686580391-615b1f28e479?auto=format&fit=crop&q=80&w=1400",
-    [poster],
-  );
+  const mediaPoster = useMemo(() => poster ?? "", [poster]);
 
   useEffect(() => {
     const video = videoRef.current;

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import SiteLayout from "@/components/SiteLayout";
+import { ACTIVITY_IMAGE_URLS } from "@/content/siteContent";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
@@ -15,39 +16,51 @@ type Activity = {
 
 const mainActivities: Activity[] = [
   {
-    name: "Scuba Diving",
-    description: "Guided reef dives around Pigeon Island with calm briefings and strong in-water support.",
+    name: "Marine Scuba Diving",
+    description: "Guided reef dives with Rali, clear briefings, and close underwater support.",
     src: "https://assets.mixkit.co/videos/preview/mixkit-scuba-diver-underwater-seen-from-below-4436-large.mp4",
-    poster: "https://images.unsplash.com/photo-1524704796725-9fc3044a58b2?auto=format&fit=crop&q=80&w=1400",
+    poster: ACTIVITY_IMAGE_URLS[0],
     specs: [
-      { label: "Duration", value: "2 Tank Morning" },
+      { label: "Duration", value: "1 Or 2 Dives" },
       { label: "Level", value: "Open Water +" },
       { label: "Group", value: "Max 6 Divers" },
-      { label: "Best For", value: "Coral Gardens" },
+      { label: "Best For", value: "Reef Life" },
     ],
   },
   {
-    name: "Snorkeling",
-    description: "Easy family-friendly reef access with floating support and practical route planning.",
+    name: "Cave Diving",
+    description: "Advanced overhead-style route planning for qualified divers only.",
+    src: "https://assets.mixkit.co/videos/preview/mixkit-underwater-diver-free-falling-in-the-sea-42995-large.mp4",
+    poster: ACTIVITY_IMAGE_URLS[1],
+    specs: [
+      { label: "Duration", value: "Site Based" },
+      { label: "Level", value: "Advanced +" },
+      { label: "Group", value: "Max 4 Divers" },
+      { label: "Best For", value: "Caverns" },
+    ],
+  },
+  {
+    name: "Wreck Diving",
+    description: "Boat-based wreck profiles with depth, gas, and current checks before entry.",
     src: "https://assets.mixkit.co/videos/preview/mixkit-close-shot-of-a-group-of-fish-in-the-ocean-42980-large.mp4",
-    poster: "https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&q=80&w=1400",
+    poster: ACTIVITY_IMAGE_URLS[2],
     specs: [
-      { label: "Duration", value: "Half Day" },
-      { label: "Level", value: "Beginner Friendly" },
-      { label: "Group", value: "Up To 8 Guests" },
-      { label: "Best For", value: "Shallow Reefs" },
+      { label: "Duration", value: "Boat Dive" },
+      { label: "Level", value: "Advanced" },
+      { label: "Group", value: "Max 5 Divers" },
+      { label: "Best For", value: "Wreck Sites" },
     ],
   },
   {
-    name: "Whale Watching",
-    description: "Seasonal Trincomalee blue-water departures with a calm premium wildlife pace.",
-    src: "https://assets.mixkit.co/videos/preview/mixkit-whale-swimming-in-the-blue-ocean-31882-large.mp4",
-    poster: "https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&q=80&w=1400",
+    name: "Deep Reef Diving",
+    description: "Clean descent plans for deeper reef walls, blue water, and better visibility windows.",
+    src: "https://assets.mixkit.co/videos/preview/mixkit-scuba-diver-underwater-seen-from-below-4436-large.mp4",
+    poster: ACTIVITY_IMAGE_URLS[3],
     specs: [
-      { label: "Season", value: "Mar To Aug" },
-      { label: "Duration", value: "Morning Run" },
-      { label: "Group", value: "Small Boat" },
-      { label: "Best For", value: "Blue-Water Views" },
+      { label: "Duration", value: "1 Dive" },
+      { label: "Level", value: "Advanced +" },
+      { label: "Group", value: "Max 4 Divers" },
+      { label: "Best For", value: "Depth" },
     ],
   },
 ];
@@ -104,19 +117,20 @@ const ActivityPanel = ({ activity, isMobile, delay }: PanelProps) => {
         }
       }}
     >
-      {videoFailed ? (
-        imageFailed ? (
-          <div className="absolute inset-0 bg-[radial-gradient(120%_120%_at_68%_12%,rgba(112,178,214,0.36),rgba(17,44,72,0.96))]" />
-        ) : (
-          <img
-            src={activity.poster}
-            alt={activity.name}
-            className="absolute inset-0 h-full w-full object-cover"
-            loading="lazy"
-            onError={() => setImageFailed(true)}
-          />
-        )
+      {imageFailed ? (
+        <div className="absolute inset-0 bg-[radial-gradient(120%_120%_at_68%_12%,rgba(112,178,214,0.36),rgba(17,44,72,0.96))]" />
       ) : (
+        <img
+          src={activity.poster}
+          alt={activity.name}
+          className="absolute inset-0 h-full w-full object-cover"
+          loading={isMobile ? "eager" : "lazy"}
+          decoding="async"
+          onError={() => setImageFailed(true)}
+        />
+      )}
+
+      {active && !videoFailed ? (
         <video
           ref={videoRef}
           src={activity.src}
@@ -128,7 +142,7 @@ const ActivityPanel = ({ activity, isMobile, delay }: PanelProps) => {
           preload={isMobile ? "none" : "auto"}
           onError={() => setVideoFailed(true)}
         />
-      )}
+      ) : null}
 
       <div
         className="absolute inset-0 transition-opacity duration-500"
@@ -196,7 +210,7 @@ const Activities = () => {
           </section>
         ) : (
           <section className="relative z-[2] h-full w-full overflow-hidden">
-            <div className="grid h-full w-full grid-cols-3 overflow-hidden">
+            <div className="grid h-full w-full grid-cols-4 overflow-hidden">
               {mainActivities.map((activity, index) => (
                 <ActivityPanel key={activity.name} activity={activity} isMobile={false} delay={index * 0.06} />
               ))}
